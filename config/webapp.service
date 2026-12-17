@@ -1,0 +1,15 @@
+[Unit]
+Description=Gunicorn instance to serve DevOps Web App
+After=network.target
+
+[Service]
+User=webappsvc
+Group=webappsvc
+WorkingDirectory=/opt/webapp
+EnvironmentFile=/etc/webapp/webapp.env
+ExecStart=/opt/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:${APP_PORT} app:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
