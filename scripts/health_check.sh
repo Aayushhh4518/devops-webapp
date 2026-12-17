@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Configurable thresholds (%)
-DISK_THRESHOLD=80
+DISK_THRESHOLD=85
 MEM_THRESHOLD=80
 CPU_THRESHOLD=80
 HEALTH_URL="http://127.0.0.1/health"
